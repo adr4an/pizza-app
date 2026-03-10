@@ -1,0 +1,15 @@
+part of 'auth_bloc.dart';
+
+sealed class AuthEvent extends Equatable {
+  const AuthEvent();
+
+  @override
+  List<Object> get props => [];
+}
+
+class AuthUserChanged extends AuthEvent {
+  final UserEntity user;
+
+  const AuthUserChanged(this.user);
+
+}
