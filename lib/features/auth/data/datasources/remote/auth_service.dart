@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:pizza_app/core/helper/log_helper.dart';
 import 'package:pizza_app/features/auth/data/models/user_model.dart';
-import 'package:pizza_app/features/auth/domain/entities/user.dart';
+import 'package:pizza_app/features/auth/domain/entities/user_entity.dart';
 import 'package:rxdart/rxdart.dart';
 
 class AuthDBService {
@@ -34,8 +34,7 @@ class AuthDBService {
           
           else {
             yield UserModel
-            .fromJson(doc.data()!)
-            .toEntity();
+            .fromJson(doc.data()!);
           }
       }
     });
@@ -62,9 +61,9 @@ class AuthDBService {
         password: password
       );
 
+      // assign unique userId from Firebase to the user data
       final updatedUser = UserModel.fromEntity(user)
-        .copyWith(userId: register.user!.uid)
-        .toEntity();
+        .copyWith(userId: register.user!.uid);
 
       // Save the user data to the database
       await setUserData(updatedUser);

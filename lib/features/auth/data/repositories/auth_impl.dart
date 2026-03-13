@@ -1,5 +1,5 @@
 import 'package:pizza_app/features/auth/data/datasources/remote/auth_service.dart';
-import 'package:pizza_app/features/auth/domain/entities/user.dart';
+import 'package:pizza_app/features/auth/domain/entities/user_entity.dart';
 import 'package:pizza_app/features/auth/domain/repositories/auth_repo.dart';
 
 class FirebaseAuthImpl implements AuthRepository {

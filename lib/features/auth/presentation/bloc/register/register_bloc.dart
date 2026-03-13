@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:pizza_app/features/auth/domain/entities/user.dart';
+import 'package:pizza_app/features/auth/domain/entities/user_entity.dart';
 import 'package:pizza_app/features/auth/domain/repositories/auth_repo.dart';
 
 part 'register_event.dart';

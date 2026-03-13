@@ -19,7 +19,5 @@ class UserEntity {
 		name: '',
     hasActiveCart: false,
 	);
-  
-
 
 }

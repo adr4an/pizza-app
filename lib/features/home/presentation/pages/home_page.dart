@@ -1,49 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pizza_app/features/auth/presentation/bloc/login/login_bloc.dart';
+import 'package:pizza_app/core/helper/log_helper.dart';
+import 'package:pizza_app/features/home/presentation/bloc/get_pizza/get_pizza_bloc.dart';
+import 'package:pizza_app/features/home/presentation/widgets/app_bar.dart';
+import 'package:pizza_app/features/home/presentation/widgets/home_item.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold (
+    // Show the screen size
+    Size size = MediaQuery.of(context).size;
+    logger.i("Width: ${size.width}, Height: ${size.height}");
+    
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      appBar: TopBar().show(context),
 
-      appBar: AppBar(
-        // logut button
-   
-        actions: [
-          IconButton(
-            onPressed: () {
-              context.read<LoginBloc>()
-                .add(LogOutRequested());
-            }, 
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-        
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1.0),
-          child: Divider(
-            height: 1.0,
-            thickness: 1.0,
-            color: Colors.grey,
-          ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: BlocBuilder<GetPizzaBloc, GetPizzaState>(
+          builder: (context, state) {
+            return GridView.builder(
+              // Size of the grid
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                mainAxisExtent: 270, // reduce from 340 → 260
+              ),
+
+              itemCount: state.pizzas.length,
+              itemBuilder: (context, index) {
+                return HomeItem(
+                    product: state.pizzas[index],
+                );
+              },
+            );
+          },
         ),
       ),
-      
-      body: Center(
-        child: Container(
-          padding: const EdgeInsets.all(16.0),
-          child: const Text(
-            'Home Page!',
-            style: TextStyle(
-              fontSize: 24, 
-              fontWeight: FontWeight.bold
-            ),
-          ),
-        ),
-      )
     );
   }
 }

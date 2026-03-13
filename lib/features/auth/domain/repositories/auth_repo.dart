@@ -1,4 +1,4 @@
-import 'package:pizza_app/features/auth/domain/entities/user.dart';
+import 'package:pizza_app/features/auth/domain/entities/user_entity.dart';
 
 abstract class AuthRepository {
   Stream <UserEntity> get getUser;

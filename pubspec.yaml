@@ -45,15 +45,24 @@ dependencies:
 
   # flatten map values
   rxdart: ^0.28.0
+
+  # for checking internet connection
+  connectivity_plus: ^4.0.2
   
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+  # generate code for Hive type adapters
+  # dart run build_runner build --delete-conflicting-outputs
+  build_runner: ^2.4.4
+
   flutter_lints: ^2.0.0
 
 flutter:
   uses-material-design: true
 
+  
   assets:
     - assets/
