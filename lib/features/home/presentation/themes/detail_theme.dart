@@ -22,13 +22,21 @@ class DetailTextStyles {
   static final pizzaPrice = GoogleFonts.poppins(
     fontSize: 16,
     fontWeight: FontWeight.bold,
-    color: const Color(0xFF2D6A4F),
+    color: Colors.lightBlue,
+  );
+
+  // Pizza size
+  static final pizzaBadge = GoogleFonts.poppins(
+    color: Colors.white,
+    fontSize: 9,
+    fontWeight: FontWeight.bold,
+    letterSpacing: 0.5,
   );
 
   // Discounted/original price
   static final discountedPrice = GoogleFonts.poppins(
-    fontSize: 14,
-    fontWeight: FontWeight.w500,
+    fontSize: 13,
+    fontWeight: FontWeight.w600,
     color: Colors.grey,
     decoration: TextDecoration.lineThrough,
   );
@@ -63,7 +71,7 @@ class DetailTextStyles {
 
   // Rating
   static final rating = GoogleFonts.poppins(
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: FontWeight.w500,
     color: Colors.grey[600],
   );

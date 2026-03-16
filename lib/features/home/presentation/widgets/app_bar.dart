@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pizza_app/core/di/di.dart';
+import 'package:pizza_app/features/auth/presentation/bloc/login/login_bloc.dart';
 
 class TopBar {
 
@@ -25,6 +27,19 @@ class TopBar {
           ),
         ],
       ),
+
+      // Logout Button
+      actions: [
+        IconButton(
+          onPressed:() {
+            di<LoginBloc>().add(LogOutRequested());
+          }, 
+          icon: const Icon(
+            Icons.logout,
+          ),
+    
+        )
+      ],
 
       bottom: const PreferredSize(
         preferredSize: Size.fromHeight(1.0),

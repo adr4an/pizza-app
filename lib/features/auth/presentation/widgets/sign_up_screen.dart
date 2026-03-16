@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:pizza_app/core/utils/custom_loading_widget.dart';
 import 'package:pizza_app/features/auth/domain/entities/user_entity.dart';
 import 'package:pizza_app/features/auth/presentation/bloc/register/register_bloc.dart';
 import 'package:pizza_app/features/auth/presentation/widgets/my_text_field.dart';
@@ -272,7 +273,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       )
                     ),
                   )
-                : const CircularProgressIndicator()
+                : CustomLoading.showWithStyle(context),
             ],
           ),
         ),

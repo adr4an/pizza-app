@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:pizza_app/features/home/domain/entities/pizza_entity.dart';
 import 'package:pizza_app/features/home/presentation/themes/detail_theme.dart';
@@ -15,6 +16,11 @@ class PizzaDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    // calculate original price before discount
+    final originalPrice = pizza.discount > 0
+        ? (pizza.price / (1 - pizza.discount / 100)).toStringAsFixed(2)
+        : null;
 
     return Scaffold(
       appBar: AppBar(
@@ -68,10 +74,9 @@ class PizzaDetails extends StatelessWidget {
                     )
                   ],
                   image: DecorationImage(
-                    image: NetworkImage(
-                      pizza.imgUrl
-                    )
-                  )
+                    image: CachedNetworkImageProvider(pizza.imgUrl), 
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),    const SizedBox(height: 30,),
 
@@ -88,7 +93,7 @@ class PizzaDetails extends StatelessWidget {
                       ),
 
                       RatingStars(
-                        rating: pizza.rating ?? 0.0,
+                        rating: pizza.rating,
                         size: 17,
                       ),
                     ],
@@ -100,10 +105,13 @@ class PizzaDetails extends StatelessWidget {
                         '\$${pizza.price.toStringAsFixed(2)}',
                         style: DetailTextStyles.pizzaPrice,
                       ),
-                      Text(
-                        '\$${pizza.discount.toStringAsFixed(2)}',
-                        style: DetailTextStyles.discountedPrice,
-                      ),
+
+                                // original price (strikethrough) — only if discount > 0
+                      if (originalPrice != null)
+                        Text(
+                          "\$$originalPrice",
+                          style: DetailTextStyles.discountedPrice,
+                        ),
                     ],
                   ),
                 ],

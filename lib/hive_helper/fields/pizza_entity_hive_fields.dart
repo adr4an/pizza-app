@@ -8,4 +8,5 @@ class PizzaEntityHiveFields {
 	static const int spicy = 6;
 	static const int isVeg = 7;
 	static const int macro = 8;
+	static const int rating = 9;
 }

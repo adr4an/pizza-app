@@ -5,7 +5,6 @@ import 'package:pizza_app/core/di/di.dart';
 import 'package:pizza_app/firebase_options.dart';
 
 void main() async {
-
   WidgetsFlutterBinding.ensureInitialized();
 
   // Firebase initialization
@@ -13,6 +12,7 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
+  // DI initialization
   await setUpDi();
 
   runApp(const MyApp());

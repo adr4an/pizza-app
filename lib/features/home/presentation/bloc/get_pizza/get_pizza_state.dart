@@ -4,13 +4,13 @@ enum GetPizzaStatus { initial, loading, getPizzaSuccess, getPizzaFailed}
 
 class GetPizzaState extends Equatable {
   final GetPizzaStatus status;
-  final String? errorMessage;
+  final String errorMessage;
   final List<PizzaEntity> pizzas;
 
   const GetPizzaState({
     required this.status,
     this.pizzas = const [],
-    this.errorMessage,
+    this.errorMessage = '',
   });
 
   GetPizzaState copyWith({
@@ -26,6 +26,6 @@ class GetPizzaState extends Equatable {
   }
     
   @override
-  List<Object> get props => [status, errorMessage ?? '', pizzas];
+  List<Object> get props => [status, errorMessage, pizzas];
 
 }

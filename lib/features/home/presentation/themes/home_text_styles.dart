@@ -22,7 +22,7 @@ class HomeTextStyles {
   );
 
   static final discountedPrice = GoogleFonts.poppins(
-    fontSize: 11,
+    fontSize: 12,
     color: Colors.grey,
     fontWeight: FontWeight.w800,
     decoration: TextDecoration.lineThrough

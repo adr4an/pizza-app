@@ -1,4 +1,4 @@
 class HiveAdapters {
 	static const String pizzaEntityHive = 'PizzaEntityHiveAdapter';
-	static const String macro = 'MacroAdapter';
+	static const String macros = 'MacrosAdapter';
 }

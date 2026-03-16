@@ -9,7 +9,7 @@ class PizzaEntity {
   final int spicy;
   final bool isVeg;
   final Macro macro;
-  final double? rating;
+  final double rating;
 
   PizzaEntity({
     required this.pizzaId,
@@ -24,7 +24,6 @@ class PizzaEntity {
     this.rating = 0.0,
   });
 
-  
 }
 
 class Macro {

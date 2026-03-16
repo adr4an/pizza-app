@@ -25,14 +25,15 @@ class PizzaEntityHiveAdapter extends TypeAdapter<PizzaEntityHive> {
       spicy: fields[6] as int,
       discount: fields[5] as int,
       isVeg: fields[7] as bool,
-      macro: fields[8] as Macro,
+      macro: fields[8] as MacrosHive,
+      rating: fields[9] as double,
     );
   }
 
   @override
   void write(BinaryWriter writer, PizzaEntityHive obj) {
     writer
-      ..writeByte(9)
+      ..writeByte(10)
       ..writeByte(0)
       ..write(obj.pizzaId)
       ..writeByte(1)
@@ -50,7 +51,9 @@ class PizzaEntityHiveAdapter extends TypeAdapter<PizzaEntityHive> {
       ..writeByte(7)
       ..write(obj.isVeg)
       ..writeByte(8)
-      ..write(obj.macro);
+      ..write(obj.macro)
+      ..writeByte(9)
+      ..write(obj.rating);
   }
 
   @override
@@ -64,32 +67,35 @@ class PizzaEntityHiveAdapter extends TypeAdapter<PizzaEntityHive> {
           typeId == other.typeId;
 }
 
-class MacroAdapter extends TypeAdapter<Macro> {
+class MacrosAdapter extends TypeAdapter<MacrosHive> {
   @override
   final int typeId = 1;
 
   @override
-  Macro read(BinaryReader reader) {
+  MacrosHive read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return Macro(
+    return MacrosHive(
+      calories: fields[1] as int,
       carbs: fields[0] as int,
-      protein: fields[1] as int,
-      fat: fields[2] as int,
+      protein: fields[2] as int,
+      fat: fields[3] as int,
     );
   }
 
   @override
-  void write(BinaryWriter writer, Macro obj) {
+  void write(BinaryWriter writer, MacrosHive obj) {
     writer
-      ..writeByte(3)
+      ..writeByte(4)
       ..writeByte(0)
       ..write(obj.carbs)
       ..writeByte(1)
-      ..write(obj.protein)
+      ..write(obj.calories)
       ..writeByte(2)
+      ..write(obj.protein)
+      ..writeByte(3)
       ..write(obj.fat);
   }
 
@@ -99,7 +105,7 @@ class MacroAdapter extends TypeAdapter<Macro> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is MacroAdapter &&
+      other is MacrosAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
