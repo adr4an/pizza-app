@@ -14,7 +14,8 @@ class AppTheme {
     scheme: FlexScheme.sanJuanBlue,
     surfaceTint: Colors.transparent,
     textTheme: const TextTheme(),
-    fontFamily: GoogleFonts.rubik().fontFamily,
+    fontFamily: GoogleFonts.poppins().fontFamily,
+    scaffoldBackground: const Color(0xFFFAF6F0),
     dialogBackground: Colors.grey.shade100,
     subThemesData: const FlexSubThemesData(
       blendOnLevel: 10,
@@ -39,7 +40,7 @@ class AppTheme {
       alignedDropdown: true,
       useInputDecoratorThemeInDialogs: true,
     ),
-    fontFamily: GoogleFonts.rubik().fontFamily,
+    fontFamily: GoogleFonts.poppins().fontFamily,
     dialogBackground: Colors.grey.shade900,
     scheme: FlexScheme.blueM3,
     surfaceTint: Colors.transparent,

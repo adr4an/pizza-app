@@ -1,18 +1,15 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:pizza_app/features/auth/domain/entities/user.dart';
+import 'package:pizza_app/features/auth/domain/entities/user_entity.dart';
 
-// data use in the app
-class UserModel {
-  String userId;
-  String name;
-  String email;
-  bool hasActiveCart;
+/* Serialize = convert object to a format that can be stored or transmitted
+Deserialize = convert it back to a usable object */
+
+class UserModel extends UserEntity {
 
   UserModel({
-    required this.userId,
-    required this.name,
-    required this.email,
-    required this.hasActiveCart,
+    required super.userId,
+    required super.name,
+    required super.email,
+    required super.hasActiveCart,
   });
 
   // Convert UserModel to JSON for saving to database
@@ -35,15 +32,6 @@ class UserModel {
     );
   }
 
-  // Convert UserModel to UserEntity
-  UserEntity toEntity() {
-    return UserEntity(
-      userId: userId,
-      name: name,
-      email: email,
-      hasActiveCart: hasActiveCart, 
-    );
-  }
 
   // Create UserModel from UserEntity
   factory UserModel.fromEntity(UserEntity entity) {
@@ -52,6 +40,16 @@ class UserModel {
       name: entity.name,
       email: entity.email,
       hasActiveCart: entity.hasActiveCart, 
+    );
+  }
+
+  // Convert UserModel to UserEntity for use in the app
+  UserEntity toEntity() {
+    return UserEntity(
+      userId: userId,
+      name: name,
+      email: email,
+      hasActiveCart: hasActiveCart, 
     );
   }
 

@@ -24,6 +24,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) => di<RegisterBloc>()
         ),
+
       ], 
       
       child: const MyAppView(),
