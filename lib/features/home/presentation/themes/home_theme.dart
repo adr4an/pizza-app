@@ -17,8 +17,8 @@ class HomeTextStyles {
 
   static final pizzaPrice = GoogleFonts.poppins(
     fontSize: 13,
-    fontWeight: FontWeight.bold,
-    color: Colors.blueAccent
+    fontWeight: FontWeight.w600,
+    color: Colors.black87,
   );
 
   static final discountedPrice = GoogleFonts.poppins(

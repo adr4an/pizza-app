@@ -25,13 +25,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         logger.i("User authenticated: ${event.user.email}");
         emit(state.copyWith(
           status: AuthStatus.authenticated, 
+          user: event.user
         ));
       } 
       
       else {
         logger.i("User not authenticated");
         emit(state.copyWith (
-          status: AuthStatus.unauthenticated
+          status: AuthStatus.unauthenticated,
+          user: null
         ));
       }
     });

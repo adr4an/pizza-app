@@ -36,7 +36,7 @@ class UserModel extends UserEntity {
   // Create UserModel from UserEntity
   factory UserModel.fromEntity(UserEntity entity) {
     return UserModel(
-      userId: entity.userId!,
+      userId: entity.userId,
       name: entity.name,
       email: entity.email,
       hasActiveCart: entity.hasActiveCart, 
