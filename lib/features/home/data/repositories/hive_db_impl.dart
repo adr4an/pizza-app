@@ -6,14 +6,14 @@ import 'package:pizza_app/features/home/data/datasources/local/pizza_hive_servic
 import 'package:pizza_app/features/home/data/repositories/firebase_repo_impl.dart';
 import 'package:pizza_app/features/home/domain/entities/pizza_entity.dart';
 
-class HomeDbImpl {
+class HiveDbImpl {
   // Local provider
   final PizzaHiveService _localProvider;
 
   // Remote provider
   final FirebaseRepoImpl _firebaseRepo;
 
-  HomeDbImpl({
+  HiveDbImpl({
     required PizzaHiveService localProvider,
     required FirebaseRepoImpl firebaseRepo,
   })  : _localProvider = localProvider,
@@ -32,20 +32,19 @@ class HomeDbImpl {
         // Return local data immediately if cache exists
         if (isDbAvailable) {
           final pizzas = await _localProvider.getPizzasLocal();
-          // Update the stream
-          getPizzas();
           
           return DataSuccess(pizzas);
         }
 
-        // Cache is empty — fallback to Firestore
+        // no cache — fetch from Firestore
         final pizzas = await _firebaseRepo.getPizzas().first;
 
         // Save to Hive for next time
         await _localProvider.savePizzas(pizzas);
-
         return DataSuccess(pizzas);
-      } catch (e) {
+      } 
+      
+      catch (e) {
         return DataError(e.toString());
       }
     }
@@ -62,6 +61,15 @@ class HomeDbImpl {
     }
 
     return const DataError('No data available');
+  }
+
+
+  Stream<List<PizzaEntity>> watchFirestore() {
+    return _firebaseRepo.getPizzas();
+  }
+
+  Future<void> savePizzasToHive(List<PizzaEntity> pizzas) async {
+    await _localProvider.savePizzas(pizzas);
   }
 
 }

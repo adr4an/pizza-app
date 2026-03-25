@@ -1,11 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:pizza_app/features/home/domain/entities/pizza_entity.dart';
 import 'package:pizza_app/features/home/presentation/themes/detail_theme.dart';
-import 'package:pizza_app/features/home/presentation/widgets/macro.dart';
-import 'package:pizza_app/features/home/presentation/widgets/rating_star.dart';
+import 'package:pizza_app/features/home/presentation/widgets/helper/detail_bottom.dart';
+import 'package:pizza_app/features/home/presentation/widgets/helper/macro_helper.dart';
+import 'package:pizza_app/features/home/presentation/widgets/helper/rating_star_helper.dart';
+import 'package:flutter/material.dart';
 
-class PizzaDetails extends StatelessWidget {
+class PizzaDetails extends StatefulWidget {
   final PizzaEntity pizza;
 
   const PizzaDetails({
@@ -13,165 +15,143 @@ class PizzaDetails extends StatelessWidget {
     required this.pizza,
   });
 
+  @override
+  State<PizzaDetails> createState() => _PizzaDetailsState();
+}
 
+class _PizzaDetailsState extends State<PizzaDetails> {
   @override
   Widget build(BuildContext context) {
 
-    // calculate original price before discount
-    final originalPrice = pizza.discount > 0
-        ? (pizza.price / (1 - pizza.discount / 100)).toStringAsFixed(2)
-        : null;
-
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text(
-          pizza.name,
-          style: DetailTextStyles.appTitle,
-        ),
 
-        leading: GestureDetector(
-          onTap: () => Navigator.pop(context),
-          child: Container(
-            margin: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: Colors.grey[200],
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.08),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
+      body: SingleChildScrollView(
+        child: Center(
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: 20, right: 20, top: MediaQuery.of(context).size.height * 0.05
             ),
-            child: const Icon(
-              Icons.arrow_back_ios,
-              color: Colors.black,
-              size: 18,
-            ),
-          ),
-        ),
-      ),
+            child: Column(
+              children: [
 
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-          child: Column(
-            children: [
-              // Image
-              Container(
-                width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.width * 0.71,
-                decoration: BoxDecoration(
-                  color: Colors.grey[200],
-                  borderRadius: BorderRadius.circular(30),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Colors.grey,
-                      offset: Offset(1, 2),
-                      blurRadius: 5
-                    )
-                  ],
-                  image: DecorationImage(
-                    image: CachedNetworkImageProvider(pizza.imgUrl), 
-                    fit: BoxFit.contain,
+                // Image
+                SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.9,
+                  height: MediaQuery.of(context).size.height * 0.40,
+                  child: CachedNetworkImage(
+                    imageUrl: widget.pizza.imgUrl,
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) => Container(
+                      color: Colors.grey[200],
+                    ),
+                    errorWidget: (context, url, error) => Container(
+                      color: Colors.grey[200],
+                      child: const Icon(Icons.image_not_supported, color: Colors.grey),
+                    ),
                   ),
                 ),
-              ),    const SizedBox(height: 30,),
+                const SizedBox(height: 30,),
 
-              // Name + Price * Discounted Price + Rating
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        pizza.name,
-                        style: DetailTextStyles.pizzaName,
-                      ),
+                Text(
+                  widget.pizza.name,
+                  style: DetailTextStyles.pizzaName,
+                ),
+                const SizedBox(height: 8,),
 
-                      RatingStars(
-                        rating: pizza.rating,
-                        size: 17,
-                      ),
-                    ],
-                  ),
-                  
-                  Column(
-                    children: [
-                      Text(
-                        '\$${pizza.price.toStringAsFixed(2)}',
-                        style: DetailTextStyles.pizzaPrice,
-                      ),
-
-                                // original price (strikethrough) — only if discount > 0
-                      if (originalPrice != null)
-                        Text(
-                          "\$$originalPrice",
-                          style: DetailTextStyles.discountedPrice,
+                 // Price with discount
+        
+                // Name + Price * Discounted Price + Rating
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+        
+                        RatingStars(
+                          rating: widget.pizza.rating,
+                          size: 16,
+                          showFull: false,
                         ),
-                    ],
-                  ),
-                ],
-              ),
-              const SizedBox(height: 30,),
+                        const SizedBox(width: 12),
 
-              // Description
-              Text(
-                pizza.description,
-                style: DetailTextStyles.description,
-                textAlign: TextAlign.start,
-              ),
-              const SizedBox(height: 30,),
+                        Icon(
+                            Icons.access_time_rounded,
+                            size: 15, color: Colors.grey[600],
+                            fontWeight: FontWeight.w700,
+                        ),
+                        const SizedBox(width: 4),
 
-              // Macros
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  MyMacroWidget(
-                    config: MacroConfig.calories(pizza.macro.calories)
-                  ),
-                  const SizedBox(width: 8),
-                  
-                  MyMacroWidget(
-                    config: MacroConfig.protein(pizza.macro.protein)
-                  ),
-                  const SizedBox(width: 8),
+                        Text(
+                          '30min',
+                          style: GoogleFonts.poppins(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.grey[600],
+                          ),
+                        ),
+                      ],
+                    ),
 
-                  MyMacroWidget(
-                    config: MacroConfig.fat(pizza.macro.fat)
-                  ),
-                  const SizedBox(width: 8),
+                  ],
+                ),
+                const SizedBox(height: 35,),
+                
+                // Description
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Description',
+                      style: DetailTextStyles.description.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.black87
+                      ),
+                    ),
+                    const SizedBox(height: 5,),
+                            
+                    // Description
+                    Text(
+                      widget.pizza.description,
+                      style: DetailTextStyles.description,
+                      textAlign: TextAlign.start,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 35,),
 
-                  MyMacroWidget(
-                    config: MacroConfig.carbs(pizza.macro.carbs)
-                  ),
-                ],
-              )
-            ],
-          )
+                // Macros
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    MyMacroWidget(
+                      config: MacroConfig.calories(widget.pizza.macro.calories)
+                    ),
+                    const SizedBox(width: 8),
+                    
+                    MyMacroWidget(
+                      config: MacroConfig.protein(widget.pizza.macro.protein)
+                    ),
+                    const SizedBox(width: 8),
+        
+                    MyMacroWidget(
+                      config: MacroConfig.fat(widget.pizza.macro.fat)
+                    ),
+                    const SizedBox(width: 8),
+        
+                    MyMacroWidget(
+                      config: MacroConfig.carbs(widget.pizza.macro.carbs)
+                    ),
+                  ],
+                )
+              ],
+            )
+          ),
         ),
       ),
-    
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(12),
-        child: ElevatedButton(
-          onPressed: () {},
-          style: ElevatedButton.styleFrom(
-            backgroundColor: DetailColors.buttonBackground,
-            minimumSize: const Size(double.infinity, 55), // full width
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
-          ),
-          child: Text(
-            'Buy Now',
-            style: DetailTextStyles.buyNowButton,
-          ),
-        ),
-      ),
+      
+      bottomNavigationBar: CustomNavButtom(pizza: widget.pizza),
     );
   }
 }

@@ -1,7 +1,7 @@
 // data use in the database
 class UserEntity {
-  String? userId;
-  String name;
+  String userId;
+  String? name;
   String email;
   bool hasActiveCart;
 

@@ -29,7 +29,7 @@ Future<void> setUpDi() async {
 
   // Home
   di.registerSingleton(FirebaseRepoImpl());
-  di.registerSingleton(HomeDbImpl(
+  di.registerSingleton(HiveDbImpl(
     localProvider: di<PizzaHiveService>(),
     firebaseRepo: di<FirebaseRepoImpl>(),
   ));
@@ -38,5 +38,5 @@ Future<void> setUpDi() async {
   di.registerFactory(() => LoginBloc(di<FirebaseAuthImpl>()));
   di.registerFactory(() => RegisterBloc(di<FirebaseAuthImpl>()));
   di.registerFactory(() => AuthBloc(userRepo: di<FirebaseAuthImpl>()));
-  di.registerFactory(() => GetPizzaBloc(di<HomeDbImpl>()));
+  di.registerFactory(() => GetPizzaBloc(di<HiveDbImpl>()));
 }

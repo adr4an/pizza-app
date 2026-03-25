@@ -13,8 +13,8 @@ class DetailTextStyles {
 
   // Pizza name
   static final pizzaName = GoogleFonts.poppins(
-    fontSize: 16,
-    fontWeight: FontWeight.w700,
+    fontSize: 17,
+    fontWeight: FontWeight.w800,
     color: const Color(0xFF1A1A2E),
   );
 
@@ -82,7 +82,7 @@ class DetailColors {
 
   static const background = Color(0xFFFFFBF5);     // warm cream
   static const cardBackground = Colors.white;       // macro cards
-  static const buttonBackground = Color(0xFF2D6A4F); // buy now button
+  static const buttonBackground = Colors.red; // buy now button
   static const priceColor = Color(0xFF2D6A4F);      // dark green
   static const imageBackground = Color(0xFFF0EDE8); // image card bg
 }

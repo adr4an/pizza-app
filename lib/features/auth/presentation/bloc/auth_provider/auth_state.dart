@@ -14,11 +14,12 @@ class AuthState extends Equatable {
 
   AuthState copyWith({
     AuthStatus? status,
+    UserEntity? user,
     String? errorMessage,
   }) {
     return AuthState(
       status: status ?? this.status,
-      user: user,
+      user: user ?? this.user,
     );
   }
 

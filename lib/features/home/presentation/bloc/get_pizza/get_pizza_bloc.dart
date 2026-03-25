@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:pizza_app/core/helper/log_helper.dart';
@@ -9,40 +11,59 @@ part 'get_pizza_event.dart';
 part 'get_pizza_state.dart';
 
 class GetPizzaBloc extends Bloc<GetPizzaEvent, GetPizzaState> {
-  final HomeDbImpl _localProvider;
+  final HiveDbImpl _localProvider;
+  StreamSubscription? _pizzaSubscription;
+  bool _isSubscribed = false;
 
   GetPizzaBloc(this._localProvider) 
     : super(const GetPizzaState(status: GetPizzaStatus.initial)) {
 
     on<GetPizzaEvent>((event, emit) async {
-      emit(state.copyWith(status: GetPizzaStatus.loading));
-
-      // Get data success or failure
-      final DataState<List<PizzaEntity>> dataState = 
+      final DataState<List<PizzaEntity>> cached = 
         await _localProvider.getPizzas();
 
-      if (dataState is DataSuccess<List<PizzaEntity>>) {
-        logger.i("Pizzas Successfully emitted: ${dataState.data?.length}");
+      // emit cached data immediately if available
+      if (cached is DataSuccess && cached.data!.isNotEmpty) {
+        logger.i("Pizzas from cache: ${cached.data?.length}");
         emit(state.copyWith(
           status: GetPizzaStatus.getPizzaSuccess,
-          pizzas: dataState.data
+          pizzas: cached.data,
         ));
+      } else {
+        emit(state.copyWith(status: GetPizzaStatus.loading));
       }
 
-      // Failed State
-      else {
-        // determine if error or no data message
-        final String message = (dataState is DataError)
-            ? dataState.error ?? 'Unknown error'
-            : 'No product available';
+      // subscribe ONCE — prevent re-subscribing when hot reloads or multiple events 
+      if (_isSubscribed) return;
+      _isSubscribed = true;
 
-        emit(state.copyWith(
-          status: GetPizzaStatus.getPizzaFailed,
-          errorMessage: message
-        ));
-      }
+      _pizzaSubscription = _localProvider.watchFirestore().listen(
+        (pizzas) {
+          logger.i("Firestore update: ${pizzas.length}");
+          add(PizzaUpdated(pizzas));
+        },
+        onError: (e) => logger.e("Stream error: $e"),
+      );
+    });
+  
+    // handle real-time Firestore updates
+    on<PizzaUpdated>((event, emit) async {
+      // save fresh data to Hive
+      await _localProvider.savePizzasToHive(event.pizzas);
 
+      // emit new state with fresh data
+      emit(state.copyWith(
+        status: GetPizzaStatus.getPizzaSuccess,
+        pizzas: List.from(event.pizzas), // new list reference forces UI rebuild
+      ));
+
+      logger.i("UI updated with fresh Firestore data ✓");
     });
   }
 
+  @override
+  Future<void> close() {
+    _pizzaSubscription?.cancel();
+    return super.close();
+  }
 }
